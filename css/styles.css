@@ -1,0 +1,105 @@
+/* Custom styles supporting RTL Arabic prose + crisp LTR code/terminal blocks */
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+code.inline-code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.375rem;
+  background-color: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #e0e7ff;
+}
+
+.dark code.inline-code {
+  background-color: rgba(49, 46, 129, 0.45);
+  color: #c7d2fe;
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.code-block-wrapper {
+  direction: ltr;
+  text-align: left;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  margin: 0.75rem 0;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.875rem;
+  background-color: #1e293b;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.code-block-pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.83rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.terminal-block {
+  direction: ltr;
+  text-align: left;
+  background-color: #090d16;
+  color: #86efac;
+  border: 1px solid #1e293b;
+  border-radius: 0.875rem;
+  padding: 0.9rem 1rem;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+/* Lightweight C syntax tokens */
+.tok-kw { color: #c084fc; font-weight: 500; }
+.tok-type { color: #38bdf8; }
+.tok-str { color: #86efac; }
+.tok-num { color: #fbbf24; }
+.tok-com { color: #64748b; font-style: italic; }
+.tok-fn { color: #60a5fa; }
+.tok-mac { color: #fb7185; }
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* Bit diagram boxes */
+.bit-box {
+  direction: ltr;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+}
