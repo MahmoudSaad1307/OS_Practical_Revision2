@@ -104,34 +104,22 @@ code.inline-code {
   font-family: 'JetBrains Mono', Consolas, monospace;
 }
 
-/* Animated LinkedIn icon button */
-@keyframes linkedin-ring {
+/* Floating LinkedIn button animation (from interview-questions) */
+@keyframes float {
   0%, 100% {
-    transform: scale(1);
-    opacity: 0.45;
+    transform: translateY(0px) rotate(0deg);
   }
   50% {
-    transform: scale(1.28);
-    opacity: 0;
+    transform: translateY(-10px) rotate(2deg);
   }
 }
 
-.linkedin-btn {
-  overflow: visible;
-}
-
-.linkedin-pulse {
-  animation: linkedin-ring 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.linkedin-btn:hover .linkedin-pulse {
-  animation: none;
-  opacity: 0;
+.floating-btn {
+  animation: float 3s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .linkedin-pulse {
+  .floating-btn {
     animation: none;
-    display: none;
   }
 }

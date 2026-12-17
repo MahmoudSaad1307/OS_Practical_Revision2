@@ -51,20 +51,12 @@
         </div>
       </div>
 
-      <!-- Progress, LinkedIn & Theme -->
-      <div class="flex items-center gap-2">
+      <!-- Progress & Theme -->
+      <div class="flex items-center gap-2.5">
         <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60">
           <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300">التقدم:</span>
           <span id="progress-text" class="text-xs font-bold font-mono text-emerald-700 dark:text-emerald-300">0%</span>
         </div>
-        <a href="https://www.linkedin.com/in/mahmoud-saad1307" target="_blank" rel="noopener noreferrer"
-           aria-label="LinkedIn - Mahmoud Saad" title="Mahmoud Saad على LinkedIn"
-           class="linkedin-btn group relative inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#0A66C2] text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:scale-105 hover:shadow-md hover:shadow-[#0A66C2]/35 focus:outline-none focus:ring-2 focus:ring-[#0A66C2]/60">
-          <span class="linkedin-pulse absolute inset-0 rounded-xl bg-[#0A66C2]/40 pointer-events-none"></span>
-          <svg class="relative z-10 w-4 h-4 fill-current transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
-          </svg>
-        </a>
         <button id="theme-toggle" type="button" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm" title="تبديل الوضع الليلي">
           🌙
         </button>
@@ -117,6 +109,18 @@
     </main>
 
   </div>
+
+  <!-- Floating LinkedIn Button (from interview-questions) -->
+  <a href="https://www.linkedin.com/in/mahmoud-saad1307/" target="_blank" rel="noopener noreferrer"
+     aria-label="LinkedIn - Mahmoud Saad" title="Mahmoud Saad على LinkedIn"
+     class="fixed bottom-5 left-5 z-50 group">
+    <div class="relative w-14 h-14 flex items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-blue-500 text-white shadow-lg hover:scale-110 transition-transform duration-300 floating-btn">
+      <svg class="w-6 h-6 z-10" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </svg>
+      <span class="absolute w-full h-full rounded-full bg-blue-400 opacity-30 animate-ping"></span>
+    </div>
+  </a>
 
   <!-- Data Scripts (loaded sequentially so file:// works cleanly without CORS) -->
   <script src="js/data-foundations.js"></script>
