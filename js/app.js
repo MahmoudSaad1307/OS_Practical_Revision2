@@ -115,7 +115,7 @@
         : '';
 
     return `
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm" data-block-anim="fade-up">
         ${title ? `<h3 class="font-bold text-base mb-1">${formatInline(title)}</h3>` : ''}
         <div class="code-block-wrapper">
           <div class="code-block-header">
@@ -141,7 +141,7 @@
       { addr: '0x00800000 (UTEXT)', label: 'Program Code & Data (UTEXT)', color: 'bg-slate-100 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700', perm: 'User Binary' }
     ];
     return `
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm" data-block-anim="zoom-in">
         <h3 class="font-bold text-base mb-3">خريطة الذاكرة التخيّلية (4 GB Virtual Address Space في FOS)</h3>
         <div class="space-y-2">
           ${rows
@@ -163,7 +163,7 @@
 
   function renderVaDiagram() {
     return `
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-4" data-block-anim="zoom-in">
         <h3 class="font-bold text-base">تشريح العنوان التخيلي (32-bit Virtual Address) و مدخل الجدول (PTE)</h3>
         <div>
           <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">1) تقسيم الـ Virtual Address:</p>
@@ -209,7 +209,7 @@
       }[b.variant || 'info'];
       const icon = b.variant === 'warn' ? '⚠️' : b.variant === 'tip' ? '🔑' : '📘';
       return `
-        <div class="rounded-2xl border p-4 ${styles}">
+        <div class="rounded-2xl border p-4 ${styles}" data-block-anim="${b.variant === 'warn' ? 'zoom-in' : 'fade-down'}">
           <div class="font-bold text-sm sm:text-base mb-1.5 flex items-center gap-2"><span>${icon}</span><span>${formatInline(b.title)}</span></div>
           <div class="text-sm leading-7 opacity-95">${formatInline(b.text)}</div>
         </div>
@@ -218,13 +218,13 @@
 
     if (b.type === 'steps') {
       return `
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm" data-block-anim="fade-up">
           <h3 class="font-bold text-base mb-4">${formatInline(b.title)}</h3>
           <div class="space-y-3">
             ${b.items
               .map(
                 (it, idx) => `
-              <div class="flex gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="step-item flex gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80" data-step-anim="${idx % 2 === 0 ? 'fade-left' : 'fade-right'}" data-step-delay="${Math.min(idx * 80, 240)}">
                 <div class="w-7 h-7 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div>
                 <div class="space-y-1 min-w-0">
                   <div class="font-bold text-sm text-slate-900 dark:text-white">${formatInline(it.title)}</div>
@@ -240,7 +240,7 @@
 
     if (b.type === 'table') {
       return `
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm overflow-hidden">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm overflow-hidden" data-block-anim="zoom-in">
           <h3 class="font-bold text-base mb-3">${formatInline(b.title)}</h3>
           <div class="overflow-x-auto">
             <table class="w-full text-sm border-collapse">
@@ -271,7 +271,7 @@
 
     if (b.type === 'qa-mini') {
       return `
-        <div class="rounded-2xl bg-gradient-to-l from-indigo-50 to-white dark:from-indigo-950/40 dark:to-slate-900 border border-indigo-200 dark:border-indigo-800 p-4">
+        <div class="rounded-2xl bg-gradient-to-l from-indigo-50 to-white dark:from-indigo-950/40 dark:to-slate-900 border border-indigo-200 dark:border-indigo-800 p-4" data-block-anim="fade-left">
           <div class="font-bold text-sm text-indigo-800 dark:text-indigo-300 mb-1.5">❓ سؤال فهم: ${formatInline(b.q)}</div>
           <p class="text-sm leading-7 text-slate-700 dark:text-slate-300">${formatInline(b.a)}</p>
         </div>
@@ -653,7 +653,7 @@
 
     const mainEl = document.getElementById('main-content');
     mainEl.innerHTML = `
-      <div ${animate ? 'data-scroll-anim="zoom-in" data-delay="0"' : ''} class="rounded-2xl bg-gradient-to-l from-indigo-600 to-slate-900 text-white p-5 sm:p-6 shadow-sm">
+      <div ${animate ? 'data-scroll-anim="fade-down" data-delay="0"' : ''} class="rounded-2xl bg-gradient-to-l from-indigo-600 to-slate-900 text-white p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
           <span class="px-2.5 py-0.5 rounded-lg bg-white/15 text-xs font-mono font-semibold">${escHtml(lesson.badge || lesson.groupTitle)}</span>
           <button type="button" id="mark-done-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
@@ -667,11 +667,17 @@
     `;
 
     if (animate) {
+      const cycleVariants = ['fade-up', 'fade-left', 'fade-right', 'zoom-in'];
       const animTargets = mainEl.querySelectorAll('.q-card, .trace-card, .quiz-card, .cheat-card');
       const items = animTargets.length ? [...animTargets] : [...mainEl.children].slice(1);
       items.forEach((el, i) => {
-        el.setAttribute('data-scroll-anim', 'fade-up');
+        const chosenVariant = el.dataset.blockAnim || cycleVariants[i % cycleVariants.length];
+        el.setAttribute('data-scroll-anim', chosenVariant);
         el.setAttribute('data-delay', String(Math.min((i + 1) * 60, 240)));
+      });
+      mainEl.querySelectorAll('.step-item').forEach((stepEl) => {
+        stepEl.setAttribute('data-scroll-anim', stepEl.dataset.stepAnim || 'fade-left');
+        stepEl.setAttribute('data-delay', stepEl.dataset.stepDelay || '0');
       });
       initScrollAnimations(mainEl);
     }
