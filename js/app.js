@@ -747,6 +747,15 @@
     }
   }
 
+  function trackPageView(sectionId, title) {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({
+        path: '/' + sectionId,
+        title: title || sectionId
+      });
+    }
+  }
+
   // ---------- Global Navigation, Search, Theme, Mobile Drawer ----------
   document.addEventListener('click', (e) => {
     const navBtn = e.target.closest('.nav-btn');
@@ -754,6 +763,8 @@
       activeId = navBtn.dataset.nav;
       renderSidebar();
       renderMain();
+      const lesson = allLessons.find((l) => l.id === activeId);
+      trackPageView(activeId, lesson ? lesson.title : activeId);
       closeMobileSidebar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -812,6 +823,8 @@
         panel.classList.add('hidden');
         renderSidebar();
         renderMain();
+        const lesson = allLessons.find((l) => l.id === activeId);
+        trackPageView(activeId, lesson ? lesson.title : activeId);
         if (btn.dataset.searchQid) {
           setTimeout(() => {
             const el = document.getElementById('card-' + btn.dataset.searchQid);
