@@ -315,7 +315,7 @@
           ${filtered
             .map(
               (q) => `
-            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm" id="card-${q.id}">
+            <div class="q-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm" id="card-${q.id}">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800 ltr-inline">${escHtml(q.tag)}</span>
                 <button type="button" data-toggle-sol="${q.id}" class="toggle-sol-btn px-3 py-1 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-indigo-600 text-white hover:opacity-90">إظهار الحل والشرح</button>
@@ -367,7 +367,7 @@
     return `
       <div class="space-y-6">
         <!-- Interactive VA Calculator -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="trace-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
           <h3 class="font-bold text-base mb-1">🧮 حاسبة تفكيك الـ Virtual Address المباشرة</h3>
           <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">اكتب أي عنوان Hex (زي <code class="inline-code">0xF0001234</code> أو <code class="inline-code">0x00400000</code> أو <code class="inline-code">0x80001FFF</code>) وشوف أرقامه في جدول الصفحات</p>
           <div class="flex flex-wrap gap-2 items-center mb-4">
@@ -380,7 +380,7 @@
         </div>
 
         <!-- Step-by-step Frame Trace Drill -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="trace-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h3 class="font-bold text-base">🔎 تدريب تتبع الفريمات خطوة بخطوة</h3>
@@ -487,7 +487,7 @@
             const chosen = quizAnswers[qIdx];
             const isAnswered = chosen !== undefined;
             return `
-            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+            <div class="quiz-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
               <div class="font-bold text-sm sm:text-base mb-3">${qIdx + 1}. ${formatInline(q.q)}</div>
               <div class="grid gap-2">
                 ${q.options
@@ -526,7 +526,7 @@
           ${rows
             .map(
               ([label, code]) => `
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="cheat-card p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <div class="text-xs font-bold text-indigo-700 dark:text-indigo-300 mb-1.5">${formatInline(label)}</div>
               <pre class="code-block-pre rounded-lg bg-slate-900 text-slate-100 !p-2.5 text-xs ltr-inline w-full"><code>${highlightC(code)}</code></pre>
             </div>`
@@ -589,7 +589,58 @@
     document.getElementById('progress-bar').style.width = pct + '%';
   }
 
-  function renderMain() {
+  let scrollObserver = null;
+
+  function initScrollAnimations(root = document) {
+    if (scrollObserver) {
+      scrollObserver.disconnect();
+      scrollObserver = null;
+    }
+
+    const variants = {
+      'fade-up': 'translate-y-10',
+      'fade-down': '-translate-y-10',
+      'fade-left': 'translate-x-10',
+      'fade-right': '-translate-x-10',
+      'zoom-in': 'scale-95'
+    };
+
+    const els = root.querySelectorAll('[data-scroll-anim]');
+    if (!els.length) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      els.forEach((el) => {
+        el.classList.remove('opacity-0', ...Object.values(variants));
+        el.classList.add('opacity-100', 'transform-none');
+      });
+      return;
+    }
+
+    scrollObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const variant = el.dataset.scrollAnim || 'fade-up';
+          el.classList.remove('opacity-0', variants[variant] || 'translate-y-10');
+          el.classList.add('opacity-100', 'transform-none');
+          scrollObserver?.unobserve(el);
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    els.forEach((el) => {
+      const variant = el.dataset.scrollAnim || 'fade-up';
+      const delay = el.dataset.delay || '0';
+      el.classList.add('transition-all', 'duration-700', 'ease-out', 'opacity-0', variants[variant] || 'translate-y-10');
+      el.style.transitionDelay = `${delay}ms`;
+      scrollObserver.observe(el);
+    });
+  }
+
+  function renderMain(animate = true) {
     const lesson = allLessons.find((l) => l.id === activeId) || allLessons[0];
     const isDone = completedIds.has(lesson.id);
 
@@ -600,8 +651,9 @@
     else if (lesson.id === 'cheat-sheet') bodyHtml = renderCheatSheet();
     else bodyHtml = (lesson.blocks || []).map(renderBlock).join('');
 
-    document.getElementById('main-content').innerHTML = `
-      <div class="rounded-2xl bg-gradient-to-l from-indigo-600 to-slate-900 text-white p-5 sm:p-6 shadow-sm">
+    const mainEl = document.getElementById('main-content');
+    mainEl.innerHTML = `
+      <div ${animate ? 'data-scroll-anim="zoom-in" data-delay="0"' : ''} class="rounded-2xl bg-gradient-to-l from-indigo-600 to-slate-900 text-white p-5 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
           <span class="px-2.5 py-0.5 rounded-lg bg-white/15 text-xs font-mono font-semibold">${escHtml(lesson.badge || lesson.groupTitle)}</span>
           <button type="button" id="mark-done-btn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
@@ -613,6 +665,16 @@
       </div>
       ${bodyHtml}
     `;
+
+    if (animate) {
+      const animTargets = mainEl.querySelectorAll('.q-card, .trace-card, .quiz-card, .cheat-card');
+      const items = animTargets.length ? [...animTargets] : [...mainEl.children].slice(1);
+      items.forEach((el, i) => {
+        el.setAttribute('data-scroll-anim', 'fade-up');
+        el.setAttribute('data-delay', String(Math.min((i + 1) * 60, 240)));
+      });
+      initScrollAnimations(mainEl);
+    }
 
     // Prev / Next footer
     const idx = allLessons.findIndex((l) => l.id === lesson.id);
@@ -654,7 +716,7 @@
         else completedIds.add(activeId);
         localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedIds]));
         renderSidebar();
-        renderMain();
+        renderMain(false);
       };
     }
 
@@ -712,7 +774,7 @@
     if (tNext) {
       tNext.onclick = () => {
         traceState.revealedCount++;
-        renderMain();
+        renderMain(false);
       };
     }
     const tAll = document.getElementById('trace-all-btn');
@@ -720,14 +782,14 @@
       tAll.onclick = () => {
         const sc = (window.OSRev.traceScenarios || []).find((s) => s.id === traceState.scenarioId);
         traceState.revealedCount = sc ? sc.steps.length : 20;
-        renderMain();
+        renderMain(false);
       };
     }
     const tReset = document.getElementById('trace-reset-btn');
     if (tReset) {
       tReset.onclick = () => {
         traceState.revealedCount = 1;
-        renderMain();
+        renderMain(false);
       };
     }
 
@@ -735,14 +797,14 @@
     document.querySelectorAll('.quiz-opt').forEach((b) => {
       b.onclick = () => {
         quizAnswers[Number(b.dataset.qidx)] = Number(b.dataset.oidx);
-        renderMain();
+        renderMain(false);
       };
     });
     const resetQuiz = document.getElementById('reset-quiz-btn');
     if (resetQuiz) {
       resetQuiz.onclick = () => {
         quizAnswers = {};
-        renderMain();
+        renderMain(false);
       };
     }
   }
